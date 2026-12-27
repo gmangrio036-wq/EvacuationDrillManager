@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evacuation Drill Manager</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></g></symbol>
+  <symbol id="ic-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="7" x2="10.5" y2="7"/><line x1="13.5" y1="7" x2="15" y2="7"/><line x1="9" y1="12" x2="10.5" y2="12"/><line x1="13.5" y1="12" x2="15" y2="12"/><line x1="9" y1="17" x2="15" y2="17"/></g></symbol>
+  <symbol id="ic-clipboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></g></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></g></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></g></symbol>
+  <symbol id="ic-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></g></symbol>
+  <symbol id="ic-stop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></g></symbol>
+  <symbol id="ic-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></g></symbol>
+  <symbol id="ic-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></g></symbol>
+  <symbol id="ic-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></g></symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></g></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></g></symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></g></symbol>
+  <symbol id="ic-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></g></symbol>
+  <symbol id="ic-printer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></g></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></g></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></g></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></g></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="ic-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></g></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></g></symbol>
+  <symbol id="ic-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></g></symbol>
+  <symbol id="ic-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></g></symbol>
+  <symbol id="ic-skip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></g></symbol>
+  <symbol id="ic-rotate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></g></symbol>
+  <symbol id="ic-activity" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></g></symbol>
+  <symbol id="ic-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></g></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></g></symbol>
+  <symbol id="ic-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></g></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="demo-banner" role="note" aria-label="Important notice">
+  <svg class="ic" aria-hidden="true"><use href="#ic-alert"/></svg>
+  <span><strong>FOR TRAINING AND DRILL USE</strong> &mdash; NOT FOR REAL EMERGENCIES. Always follow your local emergency plan.</span>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <nav class="side-nav" aria-label="Main navigation">
+      <button type="button" class="nav-btn" data-nav="dashboard"><svg class="ic" aria-hidden="true"><use href="#ic-home"/></svg><span>Dashboard</span></button>
+      <button type="button" class="nav-btn" data-nav="drill"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg><span>Drill</span></button>
+      <button type="button" class="nav-btn" data-nav="rollcall"><svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg><span>Roll call</span></button>
+      <button type="button" class="nav-btn" data-nav="buildings"><svg class="ic" aria-hidden="true"><use href="#ic-building"/></svg><span>Buildings</span></button>
+      <button type="button" class="nav-btn" data-nav="people"><svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg><span>People</span></button>
+      <button type="button" class="nav-btn" data-nav="instructions"><svg class="ic" aria-hidden="true"><use href="#ic-clipboard"/></svg><span>Instructions</span></button>
+      <button type="button" class="nav-btn" data-nav="reports"><svg class="ic" aria-hidden="true"><use href="#ic-list"/></svg><span>Reports &amp; log</span></button>
+      <button type="button" class="nav-btn nav-sim" data-nav="simulator"><svg class="ic" aria-hidden="true"><use href="#ic-cube"/></svg><span>3D Simulator</span></button>
+      <button type="button" class="nav-btn" data-nav="roles"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg><span>Roles &amp; data</span></button>
+    </nav>
+    <p class="side-note">Fictional data only.<br>Nothing is sent anywhere.</p>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">
+        <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
+        <span class="sr-only">Toggle navigation menu</span>
+      </button>
+      <p class="app-name">Evacuation Drill Manager</p>
+      <p class="role-chip" id="role-indicator" aria-live="polite">
+        <svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg>
+        <span>Role: <strong id="role-name">Admin</strong> &mdash; demo, not real security</span>
+      </p>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+      <!-- DASHBOARD -->
+      <section id="screen-dashboard" class="screen" aria-labelledby="dashboard-h">
+        <h2 id="dashboard-h">Dashboard</h2>
+        <div id="status-card" class="status-card" data-status="normal" role="status" aria-live="polite">
+          <svg class="status-icon" id="status-icon" aria-hidden="true"><use href="#ic-check-circle"/></svg>
+          <div class="status-body">
+            <p id="status-text" class="status-text">Normal</p>
+            <p id="status-detail" class="status-detail">All areas clear. No drill in progress.</p>
+            <p id="status-meta" class="status-meta"></p>
+          </div>
+        </div>
+        <div class="card-grid" id="dash-cards">
+          <div class="stat-card"><h4>Buildings</h4><div id="dash-buildings" class="stat-body">0</div></div>
+          <div class="stat-card"><h4>People</h4><div id="dash-people" class="stat-body">0</div></div>
+          <div class="stat-card"><h4>Drills run</h4><div id="dash-drills" class="stat-body">0</div></div>
+          <div class="stat-card"><h4>Open roll call</h4><div id="dash-openrc" class="stat-body">0</div></div>
+        </div>
+        <h3>Recent events</h3>
+        <ul id="dash-events" class="event-list"></ul>
+        <p id="dash-empty" class="msg">No events yet.</p>
+      </section>
+
+      <!-- DRILL -->
+      <section id="screen-drill" class="screen" aria-labelledby="drill-h" hidden>
+        <h2 id="drill-h">Drill management</h2>
+        <p class="hint">Start and end drills. Each action needs confirmation. All times are recorded in the event log.</p>
+        <div class="form-row">
+          <label for="drill-name" class="field-label">Drill name</label>
+          <input type="text" id="drill-name" placeholder="e.g. Q1 evacuation drill">
+        </div>
+        <div class="form-row">
+          <label for="drill-type" class="field-label">Type</label>
+          <select id="drill-type">
+            <option value="Evacuation">Evacuation</option>
+            <option value="Lockdown">Lockdown</option>
+            <option value="Fire">Fire</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="drill-building" class="field-label">Building</label>
+          <select id="drill-building"></select>
+        </div>
+        <div class="form-row">
+          <label for="drill-notes" class="field-label">Notes</label>
+          <textarea id="drill-notes" rows="3"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-start-drill" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg> Start drill</button>
+          <button type="button" id="btn-end-drill" class="btn" disabled><svg class="ic" aria-hidden="true"><use href="#ic-stop"/></svg> End drill</button>
+        </div>
+        <div id="drill-confirm" class="confirm-panel" hidden>
+          <h3>Confirm</h3>
+          <p id="drill-confirm-text">Confirm before continuing. No real alerts are sent.</p>
+          <div class="btn-row">
+            <button type="button" id="confirm-start-drill" class="btn btn-primary">Confirm start</button>
+            <button type="button" id="confirm-end-drill" class="btn btn-primary">Confirm end</button>
+            <button type="button" id="drill-confirm-no" class="btn">Cancel</button>
+          </div>
+        </div>
+        <div id="active-drill" class="stat-card" hidden>
+          <h4>Active drill</h4>
+          <div id="active-drill-body" class="stat-body"></div>
+        </div>
+        <p id="drill-msg" class="msg" aria-live="polite"></p>
+      </section>
+
+      <!-- ROLL CALL -->
+      <section id="screen-rollcall" class="screen" aria-labelledby="rollcall-h" hidden>
+        <h2 id="rollcall-h">Roll call</h2>
+        <p class="hint">Mark each person Safe, Missing, Needs help, or Unknown. Filter by floor or search.</p>
+        <p id="rollcall-banner" class="msg" role="status" aria-live="polite"></p>
+        <div class="rollcall-tools">
+          <div class="search-box">
+            <svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg>
+            <label for="rollcall-search" class="sr-only">Search people</label>
+            <input type="search" id="rollcall-search" placeholder="Search name, building, floor or area&#8230;">
+          </div>
+          <select id="rollcall-floor-filter"><option value="">All floors</option></select>
+          <button type="button" id="btn-clear-rollcall" class="btn"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg> Clear statuses</button>
+        </div>
+        <div id="rollcall-list" aria-label="People to check"></div>
+        <p id="rollcall-empty" class="msg" hidden>No people match your search.</p>
+        <p id="rollcall-totals" class="totals" aria-live="polite"></p>
+      </section>
+
+      <!-- BUILDINGS -->
+      <section id="screen-buildings" class="screen" aria-labelledby="buildings-h" hidden>
+        <h2 id="buildings-h">Buildings, floors, rooms, exits &amp; assembly points</h2>
+        <p class="hint">Manage your buildings. Changes are saved in this browser.</p>
+        <div class="buildings-layout">
+          <div class="building-col">
+            <h3 class="col-title">Buildings</h3>
+            <div id="building-list" class="building-list"></div>
+            <button type="button" id="btn-add-building" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg> Add building</button>
+          </div>
+          <div class="map-col">
+            <div id="building-editor" class="map-panel">
+              <h3 id="editor-title">Select a building</h3>
+              <div id="editor-body"></div>
+            </div>
+          </div>
+        </div>
+        <p id="buildings-msg" class="msg" aria-live="polite"></p>
+      </section>
+
+      <!-- PEOPLE -->
+      <section id="screen-people" class="screen" aria-labelledby="people-h" hidden>
+        <h2 id="people-h">People</h2>
+        <p class="hint">Register occupants assigned to a building, floor and room. Used for roll call and the 3D simulator.</p>
+        <div class="form-row"><label class="field-label" for="person-name">Name</label><input type="text" id="person-name" placeholder="Full name"></div>
+        <div class="form-row"><label class="field-label" for="person-role">Role</label>
+          <select id="person-role"><option>Occupant</option><option>Warden</option><option>Visitor</option></select></div>
+        <div class="form-row"><label class="field-label" for="person-building">Building</label><select id="person-building"></select></div>
+        <div class="form-row"><label class="field-label" for="person-floor">Floor</label><select id="person-floor"></select></div>
+        <div class="form-row"><label class="field-label" for="person-room">Room</label><select id="person-room"></select></div>
+        <div class="form-row"><label class="field-label"><input type="checkbox" id="person-help"> Needs assistance</label></div>
+        <div class="btn-row"><button type="button" id="btn-add-person" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg> Add person</button></div>
+        <div id="people-list" class="building-list"></div>
+        <p id="people-msg" class="msg" aria-live="polite"></p>
+      </section>
+
+      <!-- INSTRUCTIONS -->
+      <section id="screen-instructions" class="screen" aria-labelledby="instructions-h" hidden>
+        <h2 id="instructions-h">Emergency instructions</h2>
+        <p class="hint">Edit instructions per building or general. Saved in this browser.</p>
+        <div class="form-row"><label class="field-label" for="instr-building">Building</label><select id="instr-building"><option value="">General (all buildings)</option></select></div>
+        <label for="instructions-text" class="field-label">Instructions</label>
+        <textarea id="instructions-text" rows="12" class="instructions-textarea"></textarea>
+        <div class="btn-row">
+          <button type="button" id="btn-save-instructions" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#ic-check-circle"/></svg> Save instructions</button>
+        </div>
+        <p id="instructions-message" class="msg" aria-live="polite"></p>
+      </section>
+
+      <!-- REPORTS & LOG -->
+      <section id="screen-reports" class="screen" aria-labelledby="reports-h" hidden>
+        <h2 id="reports-h">Reports &amp; event log</h2>
+        <div class="btn-row">
+          <button type="button" id="btn-print-summary" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#ic-printer"/></svg> Print drill summary</button>
+          <button type="button" id="btn-clear-log" class="btn"><svg class="ic" aria-hidden="true"><use href="#ic-trash"/></svg> Clear log</button>
+        </div>
+        <div id="drill-summary" class="summary-card">
+          <h3>Drill summary</h3>
+          <div id="drill-summary-body"></div>
+        </div>
+        <h3>Drill history</h3>
+        <div id="drill-history" class="building-list"></div>
+        <h3>Event log (newest first)</h3>
+        <ul id="event-log" class="event-list"></ul>
+        <p id="log-empty" class="msg">No events yet.</p>
+      </section>
+
+      <!-- 3D SIMULATOR -->
+      <section id="screen-simulator" class="screen" aria-labelledby="simulator-h" hidden>
+        <h2 id="simulator-h">3D Simulator</h2>
+        <p class="hint">Driven by your real building data. <strong>Simplified movement demo &mdash; not a real safety simulation.</strong></p>
+        <div class="form-row">
+          <label class="field-label" for="sim-building">Building</label>
+          <select id="sim-building"></select>
+        </div>
+        <div class="sim-metrics" role="group" aria-label="Demo metrics">
+          <div class="sim-metric"><h4>Demo time</h4><p id="sim-m-time">0 s</p></div>
+          <div class="sim-metric"><h4>Evacuated</h4><p id="sim-m-evac">0 of 0 (0%)</p></div>
+          <div class="sim-metric"><h4>Remaining</h4><p id="sim-m-left">0</p></div>
+          <div class="sim-metric"><h4>Busiest exit</h4><p id="sim-m-exit">Not started</p></div>
+        </div>
+        <div class="sim-layout">
+          <div class="sim-stage-col">
+            <div class="btn-row">
+              <button type="button" class="btn sim-floor-btn" data-floor="0" aria-pressed="true">Highlight: ground floor</button>
+              <button type="button" class="btn sim-floor-btn" data-floor="1" aria-pressed="false">Highlight: upper floor</button>
+            </div>
+            <div class="sim-viewport" id="sim-3d"><div class="sim-loading" id="sim-loading">Loading 3D view&hellip;</div></div>
+            <div class="btn-row">
+              <button type="button" class="btn sim-cam-btn" data-cam="free" aria-pressed="true">Free camera</button>
+              <button type="button" class="btn sim-cam-btn" data-cam="top" aria-pressed="false">Top view</button>
+              <button type="button" class="btn sim-cam-btn" data-cam="front" aria-pressed="false">Front view</button>
+              <button type="button" class="btn sim-cam-btn" data-cam="assembly" aria-pressed="false">Assembly view</button>
+            </div>
+          </div>
+          <div class="sim-side-col">
+            <div class="sim-info-card">
+              <h3>Scenario</h3>
+              <div class="btn-row sim-scenario-row">
+                <button type="button" class="btn sim-scenario-btn" data-scenario="normal" aria-pressed="true">Normal Drill</button>
+                <button type="button" class="btn sim-scenario-btn" data-scenario="blocked" aria-pressed="false">Blocked Exit 1</button>
+                <button type="button" class="btn sim-scenario-btn" data-scenario="more" aria-pressed="false">More People</button>
+              </div>
+              <div class="btn-row">
+                <label class="field-label" for="sim-block-exit">Block exit</label>
+                <select id="sim-block-exit"><option value="">None</option></select>
+                <button type="button" id="sim-block-toggle" class="btn" aria-pressed="false">Toggle block</button>
+              </div>
+              <div class="form-row">
+                <label class="field-label" for="sim-people-count">People count</label>
+                <input type="number" id="sim-people-count" min="1" max="60" value="20">
+              </div>
+              <p class="hint">Blocking an exit re-routes people to other open exits.</p>
+            </div>
+            <div class="sim-info-card">
+              <h3>Layers</h3>
+              <div class="btn-row">
+                <button type="button" class="btn sim-layer-btn" data-layer="people" aria-pressed="true">People</button>
+                <button type="button" class="btn sim-layer-btn" data-layer="routes" aria-pressed="true">Routes</button>
+                <button type="button" class="btn sim-layer-btn" data-layer="walls" aria-pressed="true">Walls</button>
+                <button type="button" class="btn sim-layer-btn" data-layer="heatmap" aria-pressed="false">Heatmap</button>
+              </div>
+            </div>
+            <div class="sim-info-card">
+              <h3>Selection</h3>
+              <p id="sim-sel-info" class="sim-sel" aria-live="polite">Click a room, exit, or assembly point in the 3D view.</p>
+            </div>
+            <p id="sim-info-text" class="hint"></p>
+          </div>
+        </div>
+        <div class="sim-dock" aria-label="Playback controls">
+          <div class="sim-dock-row">
+            <button type="button" id="sim-play" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg> Play</button>
+            <button type="button" id="sim-step" class="btn"><svg class="ic" aria-hidden="true"><use href="#ic-skip"/></svg> Step</button>
+            <button type="button" id="sim-reset" class="btn"><svg class="ic" aria-hidden="true"><use href="#ic-rotate"/></svg> Reset</button>
+            <div class="sim-speed" role="group" aria-label="Playback speed">
+              <button type="button" class="btn sim-speed-btn" data-speed="1" aria-pressed="true">1x</button>
+              <button type="button" class="btn sim-speed-btn" data-speed="2" aria-pressed="false">2x</button>
+              <button type="button" class="btn sim-speed-btn" data-speed="4" aria-pressed="false">4x</button>
+            </div>
+          </div>
+          <div class="sim-dock-row">
+            <label for="sim-timeline" class="sim-slider-label">Timeline</label>
+            <input type="range" id="sim-timeline" min="0" max="900" step="1" value="0" aria-label="Timeline scrubber">
+            <span id="sim-t-readonly" class="sim-time-read">0 s</span>
+          </div>
+        </div>
+        <div id="sim-summary" class="sim-summary" hidden>
+          <h3>Demo complete</h3>
+          <dl id="sim-summary-body"></dl>
+          <p class="hint">Simplified movement demo &mdash; not a real safety simulation.</p>
+        </div>
+        <div class="sim-fallback" id="sim-fallback" hidden>
+          <h3>3D view unavailable &mdash; 2D fallback shown</h3>
+          <p id="sim-fallback-text">This device could not start the 3D view. The 2D floor map is shown instead.</p>
+          <div id="sim-2d-map" class="map-panel"></div>
+        </div>
+        <p id="sim-message" class="msg" aria-live="polite"></p>
+      </section>
+
+      <!-- ROLES & DATA -->
+      <section id="screen-roles" class="screen" aria-labelledby="roles-h" hidden>
+        <h2 id="roles-h">Roles &amp; data</h2>
+        <div class="notice">
+          <svg class="ic" aria-hidden="true"><use href="#ic-alert"/></svg>
+          <span><strong>Role switch is a training aid only.</strong> It is not real security or access control.</span>
+        </div>
+        <div id="role-cards" class="card-grid"></div>
+        <h3>Data tools</h3>
+        <p class="hint">Data is stored only in this browser on this computer.</p>
+        <div class="btn-row">
+          <button type="button" id="btn-export" class="btn"><svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg> Export data</button>
+          <label class="btn file-btn"><svg class="ic" aria-hidden="true"><use href="#ic-upload"/></svg> Import data
+            <input type="file" id="import-file" accept="application/json,.json"></label>
+          <button type="button" id="btn-reset" class="btn"><svg class="ic" aria-hidden="true"><use href="#ic-trash"/></svg> Reset all data</button>
+        </div>
+        <div id="reset-confirm" class="confirm-panel" hidden>
+          <h3>Reset all data?</h3>
+          <p>This deletes everything saved in this browser and restores defaults. It cannot be undone.</p>
+          <div class="btn-row">
+            <button type="button" id="reset-confirm-yes" class="btn btn-primary">Yes, reset</button>
+            <button type="button" id="reset-confirm-no" class="btn">Cancel</button>
+          </div>
+        </div>
+        <p id="data-message" class="msg" aria-live="polite"></p>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>For training and drill use.</strong> Fictional data only. No alerts are sent, no location is tracked, no emergency service is contacted.</p>
+    </footer>
+  </div>
+</div>
+
+<div id="print-area" class="print-only">
+  <p class="demo-banner">FOR TRAINING AND DRILL USE &mdash; NOT FOR REAL EMERGENCIES</p>
+  <h1>Drill summary</h1>
+  <div id="print-summary-body"></div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="app.js"></script>
+<script src="sim3d.js"></script>
+</body>
+</html>
